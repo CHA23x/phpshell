@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PHP Shell 3.0 - Documentation</title>
+    <link rel="stylesheet" href="style.css" type="text/css">
+    <style>
+        body {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+        .header {
+            text-align: center;
+            padding: 30px 0;
+            border-bottom: 2px solid #3498db;
+            margin-bottom: 30px;
+        }
+        .header h1 {
+            margin: 0;
+            color: #2c3e50;
+        }
+        .header p {
+            color: #7f8c8d;
+            margin: 10px 0 0 0;
+        }
+        .section {
+            margin: 30px 0;
+            padding: 20px;
+            background: white;
+            border-radius: 4px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .section h2 {
+            color: #3498db;
+            margin-top: 0;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 10px;
+        }
+        .doc-links {
+            list-style: none;
+            padding: 0;
+        }
+        .doc-links li {
+            margin: 15px 0;
+            padding: 15px;
+            background: #ecf0f1;
+            border-radius: 4px;
+            transition: background 0.2s;
+        }
+        .doc-links li:hover {
+            background: #d5dbdb;
+        }
+        .doc-links a {
+            text-decoration: none;
+            color: #2c3e50;
+            font-weight: 500;
+            font-size: 1.1em;
+            display: block;
+        }
+        .doc-links .description {
+            color: #7f8c8d;
+            font-size: 0.9em;
+            margin-top: 5px;
+        }
+        .app-link {
+            display: inline-block;
+            padding: 12px 24px;
+            background: #3498db;
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: 500;
+            transition: background 0.2s;
+        }
+        .app-link:hover {
+            background: #2980b9;
+        }
+        .warning-box {
+            background: #fff3cd;
+            border: 1px solid #ffc107;
+            border-radius: 4px;
+            padding: 15px;
+            margin: 20px 0;
+            color: #856404;
+        }
+        .info-box {
+            background: #d1ecf1;
+            border: 1px solid #bee5eb;
+            border-radius: 4px;
+            padding: 15px;
+            margin: 20px 0;
+            color: #0c5460;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>PHP Shell 3.0</h1>
+        <p>Based on PHP Shell by the Phpshell-team (2000-2020)</p>
+        <p>Version 3.0 by Christian Ammer 2026</p>
+    </div>
+
+    <div class="section">
+        <h2>Start Application</h2>
+        <p>
+            <a href="phpshell.php" class="app-link">Launch PHP Shell →</a>
+        </p>
+        <div class="warning-box">
+            <strong>⚠️ CRITICAL SECURITY WARNING:</strong> Before using PHP Shell, you MUST:
+            <ul style="margin: 10px 0 0 20px;">
+                <li>Configure username and password in config.php</li>
+                <li>Configure IP whitelist in .htaccess</li>
+                <li>Enable HTTPS on your server</li>
+                <li>Read <a href="SECURITY-SETUP.md" style="color: #856404; text-decoration: underline;">SECURITY-SETUP.md</a> completely!</li>
+            </ul>
+            <strong>Without proper security configuration, your server is at risk!</strong>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>Documentation</h2>
+        <ul class="doc-links">
+            <li>
+                <a href="SECURITY-SETUP.md">🔒 Security Setup Guide</a>
+                <div class="description">
+                    <strong style="color: #c0392b;">READ THIS FIRST!</strong> Comprehensive guide to secure
+                    PHP Shell installation including .htaccess configuration, IP whitelisting,
+                    and protection of sensitive files.
+                </div>
+            </li>
+            <li>
+                <a href="QUICKSTART.md">Quick Start Guide</a>
+                <div class="description">
+                    Get PHP Shell up and running in 5 minutes! Complete setup guide
+                    with step-by-step instructions and troubleshooting tips.
+                </div>
+            </li>
+            <li>
+                <a href="view-doc.php?file=README">README</a>
+                <div class="description">
+                    General information about PHP Shell, what it is, limitations,
+                    requirements, and how to use it. Start here if you're new to PHP Shell.
+                </div>
+            </li>
+            <li>
+                <a href="view-doc.php?file=INSTALL">INSTALL</a>
+                <div class="description">
+                    Installation instructions including how to set up user authentication,
+                    configure settings, and secure your installation.
+                </div>
+            </li>
+            <li>
+                <a href="view-doc.php?file=SECURITY">SECURITY</a>
+                <div class="description">
+                    Important security information about PHP Shell and PHP in general.
+                    Read this carefully before deploying to a production server.
+                </div>
+            </li>
+            <li>
+                <a href="view-doc.php?file=AUTHORS">AUTHORS</a>
+                <div class="description">
+                    List of all contributors to PHP Shell, including the original authors
+                    and everyone who has contributed patches and improvements.
+                </div>
+            </li>
+            <li>
+                <a href="view-doc.php?file=CHANGES-CA.txt">CHANGES-CA</a>
+                <div class="description">
+                    Detailed list of all modifications made in the CA-Modified version,
+                    including technical details and implementation notes.
+                </div>
+            </li>
+            <li>
+                <a href="view-doc.php?file=ChangeLog">ChangeLog</a>
+                <div class="description">
+                    Complete changelog of PHP Shell from version 1.0 to 2.6,
+                    documenting all features and bugfixes over the years.
+                </div>
+            </li>
+            <li>
+                <a href="view-doc.php?file=COPYING">COPYING</a>
+                <div class="description">
+                    Full text of the GNU General Public License v2 under which
+                    PHP Shell is licensed.
+                </div>
+            </li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <h2>Utilities</h2>
+        <ul class="doc-links">
+            <li>
+                <a href="pwhash.php">Password Hash Generator</a>
+                <div class="description">
+                    Generate password hashes for use in config.php. Use this to create
+                    secure password hashes for user authentication.
+                </div>
+            </li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <h2>Debug Tools</h2>
+        <div class="info-box">
+            <strong>Note:</strong> All debug tools are password-protected (default: test123).
+            Change the password in each file before use!
+        </div>
+        <ul class="doc-links">
+            <li>
+                <a href="test-environment.php">Environment Test</a>
+                <div class="description">
+                    Comprehensive server environment analysis including PHP version,
+                    open_basedir restrictions, and directory access tests.
+                </div>
+            </li>
+            <li>
+                <a href="find-php-versions.php">PHP Version Finder</a>
+                <div class="description">
+                    Scans for available PHP versions on the server and provides
+                    configuration snippets for config.php.
+                </div>
+            </li>
+            <li>
+                <a href="simple-test.php">Simple Functionality Test</a>
+                <div class="description">
+                    Quick tests for basic functionality: shell execution, PHP paths,
+                    working directory, and sessions.
+                </div>
+            </li>
+            <li>
+                <a href="debug-command.php">Command Execution Test</a>
+                <div class="description">
+                    Tests different command execution methods (shell_exec, exec, proc_open)
+                    to verify shell access.
+                </div>
+            </li>
+            <li>
+                <a href="debug-runcommand.php">Command String Builder Test</a>
+                <div class="description">
+                    Shows the exact command string sent to the shell, including
+                    environment variables and aliases.
+                </div>
+            </li>
+            <li>
+                <a href="debug-post.php">POST Data Test</a>
+                <div class="description">
+                    Tests form submission and session handling to verify POST
+                    data is being received correctly.
+                </div>
+            </li>
+            <li>
+                <a href="debug-phpshell.php">PHP Shell Debug Mode</a>
+                <div class="description">
+                    Runs PHP Shell with full error reporting and debug output
+                    in HTML comments.
+                </div>
+            </li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <h2>Quick Start</h2>
+        <ol>
+            <li>Read the <a href="INSTALL">INSTALL</a> documentation</li>
+            <li>Configure a username and password using <a href="pwhash.php">pwhash.php</a></li>
+            <li>Edit <code>config.php</code> and add your username and password hash</li>
+            <li>Optionally configure PHP 8.4 path in <code>config.php</code></li>
+            <li>Read the <a href="SECURITY">SECURITY</a> documentation</li>
+            <li>Launch <a href="phpshell.php">PHP Shell</a></li>
+        </ol>
+    </div>
+
+    <div class="section">
+        <h2>What's New in Version 3.0</h2>
+        <ul>
+            <li>✅ PHP 8.4/8.5 support and automatic detection</li>
+            <li>✅ Enhanced open_basedir compatibility</li>
+            <li>✅ Modern CSS design with dark terminal theme</li>
+            <li>✅ Fixed navigation bugs and improved path handling</li>
+            <li>✅ Comprehensive debug tools suite (7 tools)</li>
+            <li>✅ Cross-platform path handling improvements</li>
+            <li>✅ Professional documentation and GitHub-ready</li>
+        </ul>
+        <p>See <a href="view-doc.php?file=CHANGES-CA.txt">CHANGES-CA.txt</a> for complete details.</p>
+    </div>
+
+    <hr>
+
+    <address style="text-align: center; color: #7f8c8d; font-style: normal; margin-top: 40px;">
+        Based on PHP Shell by the Phpshell-team (2000-2020) | PHP Shell 3.0 by Christian Ammer 2026<br>
+        Licensed under the GNU GPL v2 | <a href="http://phpshell.sourceforge.net/">Original Project</a>
+    </address>
+</body>
+</html>

@@ -1,0 +1,126 @@
+CHANGES in PHP Shell 3.0
+========================
+By Christian Ammer, January 2026
+
+This document lists all changes in PHP Shell 3.0.
+Based on PHP Shell 2.6 by the Phpshell-team (2000-2020).
+
+
+Version 3.0 (January 2026)
+---------------------------
+
+PHP 8 Compatibility:
+  - Fixed deprecated array string access syntax ($var{0} → $var[0])
+  - Updated error handler function signature for PHP 8
+  - Added support for PHP 8.4 and 8.5
+  - Automatic detection of PHP 8.4/8.5 binaries
+  - Configurable PHP binary path in config.php (php-binary setting)
+
+open_basedir Compatibility:
+  - Error handler now ignores open_basedir restriction warnings
+  - Added @-suppression to all filesystem function calls
+  - Improved navigation within open_basedir restricted environments
+  - Added informative message when at highest accessible directory level
+  - Removed strict basedir validation that prevented navigation
+
+Navigation Fixes:
+  - Fixed bug where empty POST values for levelup/changedirectory cleared commands
+  - Commands are now only cleared when navigation values are actually set
+  - Improved directory change detection using getcwd()
+  - Added validation for absolute paths in working directory changes
+  - Fixed navigation that was broken by previous modifications
+
+Path Handling:
+  - Added normalize_path() function for cross-platform compatibility
+  - Added is_subdir_of() function for safe path comparison
+  - Improved handling of Windows vs Unix path separators
+  - Added realpath() fallback for basedir initialization
+
+User Interface:
+  - Completely redesigned style.css with modern aesthetics
+  - Dark terminal theme (#282c34 background)
+  - Improved input field visibility (lighter text color #e6e6e6)
+  - Added flexbox layout for better responsiveness
+  - Modern system fonts (Segoe UI, Roboto, etc.)
+  - Rounded corners, shadows, and hover effects
+  - Better contrast and readability
+
+Security:
+  - CSRF token check now excludes login requests (login uses nonce)
+  - Maintained all original security features
+  - Added password protection to all debug tools
+
+Debug Tools (New):
+  - debug-phpshell.php - Shows PHP errors and POST data
+  - test-environment.php - Comprehensive environment analysis
+  - find-php-versions.php - PHP version detection tool
+  - debug-command.php - Command execution testing
+  - debug-runcommand.php - Shows built command strings
+  - debug-post.php - POST data submission testing
+  - simple-test.php - Quick functionality tests
+
+Configuration:
+  - Added php-binary setting to config.php
+  - Default PHP binary path: /usr/local/php84/bin/php
+  - Automatic fallback to system PHP if configured path not found
+
+Documentation:
+  - Added debug tools section to README.txt
+  - Updated copyright footer with modifier attribution
+  - Created this CHANGES-CA.txt file
+  - Documented all modifications
+
+
+Technical Details
+-----------------
+
+Key Files Modified:
+  - phpshell.php (main application)
+  - config.php (added php-binary setting)
+  - style.css (complete redesign)
+  - README.txt (added documentation)
+
+Functions Modified:
+  - runcommand() - Added PHP binary detection and alias setup
+  - error_handler() - Added open_basedir exception handling
+  - Session initialization - Improved directory handling
+  - levelup navigation - Fixed empty POST value bug
+  - changedirectory - Improved directory change logic
+
+Functions Added:
+  - normalize_path() - Cross-platform path normalization
+  - is_subdir_of() - Safe subdirectory checking
+
+
+Known Limitations
+-----------------
+
+- Navigation is limited by server's open_basedir restrictions
+- PHP binary detection requires file_exists() access (may fail with strict open_basedir)
+- Some debug tools may show warnings with strict error_reporting settings
+
+
+Credits
+-------
+
+Original PHP Shell:
+  Copyright (C) 2000-2020 the Phpshell-team
+  http://phpshell.sourceforge.net/
+
+Modifications:
+  Christian Ammer, January 2026
+
+License:
+  GNU General Public License (GPL)
+  See COPYING file for details
+
+
+Support
+-------
+
+For issues with the original PHP Shell, visit:
+  http://phpshell.sourceforge.net/
+
+For issues specific to these modifications, refer to the debug tools
+included in this package or review this CHANGES file for implementation
+details.
